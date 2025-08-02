@@ -1,0 +1,11 @@
+library(randomForest)
+data(iris)
+head(iris)
+set.seed(123)
+rf_model<-randomForest(Species~.,data=iris,ntree=100,
+                       importance=TRUE)
+print(rf_model)
+importance(rf_model)
+varImpPlot(rf_model)
+pred<-predict(rf_model,iris)
+table(predicted=pred,Actual=iris$Species)
